@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client"
-  output  = "../lib/generated"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -9,7 +8,20 @@ datasource db {
 }
 
 model User {
-  id    Int    @id @default(autoincrement())
-  name  String
-  email String
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createAt  DateTime @default(now())
+  
+  firstName String?
+  imageUrl  String?
+  lastName  String?
+
+  role      UserRole @default(USER)
+  updateAt  DateTime @updatedAt
+  clerkId   String   @unique
+}
+
+enum UserRole {
+  ADMIN
+  USER
 }
