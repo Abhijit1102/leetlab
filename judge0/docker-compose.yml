@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: judge0-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: judge0-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ./volumes/redis:/data
+    restart: unless-stopped
+
+  api:
+    image: judge0/judge0:${JUDGE0_VERSION}
+    container_name: judge0-api
+    ports:
+      - "2358:2358"
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  worker:
+    image: judge0/judge0:${JUDGE0_VERSION}
+    container_name: judge0-worker
+    command: ["./scripts/workers"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+    depends_on:
+      - api
+    restart: unless-stopped
