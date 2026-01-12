@@ -1,0 +1,29 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="24" fill="#0F172A"/>
+
+  <!-- Left Bracket -->
+  <path d="M30 36L14 64L30 92"
+        stroke="#38BDF8" stroke-width="5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Bracket -->
+  <path d="M98 36L114 64L98 92"
+        stroke="#38BDF8" stroke-width="5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- LeetLab Text -->
+  <text
+    x="64"
+    y="72"
+    text-anchor="middle"
+    fill="#22C55E"
+    font-size="22"
+    font-weight="700"
+    font-family="Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
+    LeetLab
+  </text>
+
+</svg>
