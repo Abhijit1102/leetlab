@@ -1,16 +1,12 @@
 import { UserButton } from "@clerk/nextjs"
-import { onBoardUser } from "@/lib/module/auth/actions";
+import { onBoardUser } from "../../lib/module/auth/actions";
 import {
   Code2,
   Trophy,
   Users,
   Zap,
-  ChevronRight,
   Play,
   Star,
-  Moon,
-  Sun,
-  Menu
 } from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {
@@ -94,6 +90,23 @@ export default async function Home(){
         dark:from-gray-950 dark:via-gray-900 dark:to-gray-950"
       >
         <div className="max-w-5xl mx-auto text-center">
+          {/* Badge */}
+         <Badge
+            variant="secondary"
+            className="
+              mb-8
+              px-6 py-2.5
+              text-sm md:text-base
+              bg-white dark:bg-slate-950
+              text-emerald-600 dark:text-emerald-400
+              border border-gray-200 dark:border-cyan-500/30
+              hover:bg-emerald-50 dark:hover:bg-slate-900
+              transition-all duration-300
+            "
+          >
+            <Star className="w-5 h-5 mr-2 text-emerald-500 dark:text-cyan-400" />
+            Join 10,000+ developers already coding
+          </Badge>
 
           {/* Heading */}
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-black
@@ -128,7 +141,7 @@ export default async function Home(){
           </p>
 
           {/* CTA */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
             <Button
               size="lg"
               className="bg-emerald-500 hover:bg-emerald-600
@@ -147,6 +160,44 @@ export default async function Home(){
             >
               Browse Problems
             </Button>
+          </div>
+
+          {/* Stats */}
+            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="
+                  text-center
+                  bg-white dark:bg-slate-950
+                  border border-gray-200 dark:border-cyan-500/20
+                  rounded-xl
+                  px-4 py-6
+                  hover:border-emerald-400/40
+                  dark:hover:border-cyan-400/50
+                  transition-all
+                "
+              >
+                <div
+                  className="
+                    text-3xl md:text-4xl font-bold
+                    text-emerald-600 dark:text-emerald-400
+                    mb-2
+                  "
+                >
+                  {stat.number}
+                </div>
+
+                <div
+                  className="
+                    text-gray-600 dark:text-slate-300
+                    font-medium tracking-wide
+                  "
+                >
+                  {stat.label}
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>
