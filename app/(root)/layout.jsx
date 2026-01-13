@@ -1,5 +1,5 @@
-import Navbar from "@/lib/module/home/components/Navbar";
-import { currentUserRole } from "@/lib/module/auth/actions";
+import Navbar from "../../lib/module/home/components/Navbar";
+import { currentUserRole } from "../../lib/module/auth/actions";
 
 export default async function RootLayout({children}){
     const userRole = await currentUserRole();
