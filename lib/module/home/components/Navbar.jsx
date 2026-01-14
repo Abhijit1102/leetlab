@@ -11,7 +11,7 @@ import {
 } from "@clerk/nextjs";
 import { UserRole } from "@prisma/client";
 import { Button } from "@/components/ui/button";
-import { ModeToggle } from "@/components/ui/ModdeToggle";
+import { ModeToggle } from "@/components/ui/ModeToggle";
 
 export default function Navbar({ userRole }) {
   return (
@@ -63,7 +63,7 @@ export default function Navbar({ userRole }) {
 
             <SignedIn>
               {userRole === UserRole.ADMIN && (
-                <Link href="/create-problems">
+                <Link href="/create-problem">
                   <Button
                     size="sm"
                     variant="outline"
